@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FlexSQL Workbench — Offline Mock Data Engine</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">⚡</span>
+      <div>
+        <h1>FlexSQL Workbench</h1>
+        <p>Offline infinite mock data engine · DDL in → datasets out</p>
+      </div>
+    </div>
+    <div class="controls">
+      <label>Seed
+        <input type="text" id="seed-input" value="flexsql" spellcheck="false">
+      </label>
+      <label>Format
+        <select id="format-select">
+          <option value="sql">SQL (.sql)</option>
+          <option value="csv">CSV (.csv)</option>
+        </select>
+      </label>
+      <label>Batch
+        <select id="batch-select">
+          <option value="500">500</option>
+          <option value="1000" selected>1,000</option>
+          <option value="2500">2,500</option>
+          <option value="5000">5,000</option>
+        </select>
+      </label>
+      <button id="btn-generate" class="primary">▶ Generate &amp; Download</button>
+    </div>
+  </header>
+
+  <main class="split">
+    <section class="pane pane-left" id="pane-left">
+      <div class="pane-header">
+        <span class="pane-title">DDL Input</span>
+        <span class="pane-actions">
+          <button id="btn-sample" class="ghost">Load sample</button>
+          <button id="btn-clear" class="ghost">Clear</button>
+          <button id="btn-parse" class="secondary">Parse schema</button>
+        </span>
+      </div>
+      <textarea id="ddl-input" spellcheck="false"
+        placeholder="Paste your CREATE TABLE statements here…"></textarea>
+    </section>
+
+    <div class="divider" id="divider" title="Drag to resize"></div>
+
+    <section class="pane pane-right">
+      <div class="pane-header tabs">
+        <button class="tab active" data-tab="schema">Schema &amp; Scaling</button>
+        <button class="tab" data-tab="preview">Output Preview</button>
+      </div>
+      <div class="tab-panel" id="panel-schema">
+        <div id="errors" class="errors" hidden></div>
+        <div id="dag-order" class="dag-order"></div>
+        <div id="tables-list" class="tables-list"></div>
+      </div>
+      <div class="tab-panel" id="panel-preview" hidden>
+        <div id="preview-empty" class="empty-note">Generate a dataset to see a preview of the output files.</div>
+        <div id="preview-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="statusbar">
+    <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+    <span id="status-text">Ready.</span>
+    <button id="btn-download" class="secondary" hidden>⬇ Download again</button>
+  </footer>
+
+  <script src="js/zip.js"></script>
+  <script src="js/lexer.js"></script>
+  <script src="js/dag.js"></script>
+  <script src="js/factory.js"></script>
+  <script src="js/writer.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
